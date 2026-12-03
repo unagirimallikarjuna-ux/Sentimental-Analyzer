@@ -1,0 +1,102 @@
+{
+  "model_origin": "original",
+  "model_name": "Linear SVM (tuned)",
+  "classifier_type": "LinearSVC",
+  "vectorizer_type": "TfidfVectorizer",
+  "supports_probabilities": false,
+  "probability_note": "LinearSVC outputs uncalibrated hyperplane decision margins rather than calibrated probabilities; calibrated probability percentages are omitted.",
+  "classes": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "random_state": 42,
+  "hyperparameters": {
+    "clf__C": 0.1,
+    "clf__class_weight": "balanced",
+    "vec__min_df": 3,
+    "vec__ngram_range": [
+      1,
+      2
+    ],
+    "vec__sublinear_tf": true
+  },
+  "vocab_size": 7383,
+  "dataset": {
+    "name": "Twitter US Airline Sentiment",
+    "final_rows": 14407,
+    "train_rows": 11525,
+    "test_rows": 2882
+  },
+  "test_metrics": {
+    "accuracy": 0.7984,
+    "precision_macro": 0.7453,
+    "recall_macro": 0.7284,
+    "f1_macro": 0.7363,
+    "precision_weighted": 0.794,
+    "recall_weighted": 0.7984,
+    "f1_weighted": 0.7957
+  },
+  "confusion_matrix": {
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "matrix": [
+      [
+        1620,
+        140,
+        55
+      ],
+      [
+        191,
+        359,
+        59
+      ],
+      [
+        71,
+        65,
+        322
+      ]
+    ]
+  },
+  "classification_report": {
+    "negative": {
+      "precision": 0.8608,
+      "recall": 0.8926,
+      "f1-score": 0.8764,
+      "support": 1815.0
+    },
+    "neutral": {
+      "precision": 0.6365,
+      "recall": 0.5895,
+      "f1-score": 0.6121,
+      "support": 609.0
+    },
+    "positive": {
+      "precision": 0.7385,
+      "recall": 0.7031,
+      "f1-score": 0.7204,
+      "support": 458.0
+    },
+    "accuracy": 0.7984,
+    "macro avg": {
+      "precision": 0.7453,
+      "recall": 0.7284,
+      "f1-score": 0.7363,
+      "support": 2882.0
+    },
+    "weighted avg": {
+      "precision": 0.794,
+      "recall": 0.7984,
+      "f1-score": 0.7957,
+      "support": 2882.0
+    }
+  },
+  "artifact_files": {
+    "pipeline": "model/artifacts/best_pipeline.joblib",
+    "vectorizer": "model/artifacts/vectorizer.joblib",
+    "classifier": "model/artifacts/best_model.joblib"
+  }
+}

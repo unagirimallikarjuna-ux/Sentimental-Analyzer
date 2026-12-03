@@ -1,0 +1,13 @@
+tweet_created,airline,text,airline_sentiment
+2025-02-17 09:15:00,JetBlue,"The flight was smooth and the crew were really friendly, thank you!",positive
+2025-02-17 11:30:00,United,My bag is lost and nobody at the counter will help me.,negative
+2025-02-17 14:20:00,Delta,What time does the first flight to Boston leave tomorrow?,neutral
+2025-02-18 08:45:00,US Airways,"Not happy at all, the flight was delayed for five hours.",negative
+2025-02-18 12:10:00,Southwest,"Great service, I will definitely fly with you again.",positive
+2025-02-18 16:00:00,American,"Worst customer service ever, still waiting on hold.",negative
+2025-02-19 10:05:00,Virgin America,Thank you for your help and awesome gate agents getting us home!,positive
+2025-02-19 13:40:00,Delta,Please DM me your confirmation number so we can assist with your ticket.,neutral
+2025-02-19 17:25:00,United,Flight cancelled again without notice and no rebooking options available.,negative
+2025-02-20 09:50:00,Southwest,Can I check if my carry on bag fits on the Denver route?,neutral
+2025-02-20 14:15:00,JetBlue,Love the extra legroom and smooth boarding experience today.,positive
+2025-02-20 18:30:00,American,Two hours on hold and still no answer from customer service.,negative

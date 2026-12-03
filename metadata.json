@@ -1,0 +1,8 @@
+{
+  "name": "Sentiment Analysis Using NLP",
+  "description": "End-to-end three-class NLP sentiment analysis web application built on the Twitter US Airline Sentiment notebook pipeline with Tesseract OCR image extraction, Pandas dataset analytics, and tuned Linear SVM classification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

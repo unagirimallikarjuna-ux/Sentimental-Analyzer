@@ -1,0 +1,651 @@
+{
+  "random_state": 42,
+  "environment": {
+    "python": "3.13.18",
+    "nltk": "3.10.4",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  },
+  "dataset": {
+    "name": "Twitter US Airline Sentiment",
+    "raw_rows": 14640,
+    "raw_columns": 15,
+    "columns": [
+      "tweet_id",
+      "airline_sentiment",
+      "airline_sentiment_confidence",
+      "negativereason",
+      "negativereason_confidence",
+      "airline",
+      "airline_sentiment_gold",
+      "name",
+      "negativereason_gold",
+      "retweet_count",
+      "text",
+      "tweet_coord",
+      "tweet_created",
+      "tweet_location",
+      "user_timezone"
+    ],
+    "missing_text": 0,
+    "missing_label": 0,
+    "duplicate_rows": 36,
+    "duplicate_tweet_ids": 155,
+    "duplicate_texts": 213,
+    "raw_class_counts": {
+      "negative": 9178,
+      "neutral": 3099,
+      "positive": 2363
+    },
+    "airlines": {
+      "United": 3822,
+      "US Airways": 2913,
+      "American": 2759,
+      "Southwest": 2420,
+      "Delta": 2222,
+      "Virgin America": 504
+    },
+    "rows_after_dedup": 14427,
+    "class_counts_after_dedup": {
+      "negative": 9080,
+      "neutral": 3057,
+      "positive": 2290
+    },
+    "text_length": {
+      "chars_mean": 104.16,
+      "chars_median": 115.0,
+      "chars_max": 186,
+      "words_mean": 17.72,
+      "words_median": 19.0,
+      "words_max": 36,
+      "words_mean_by_class": {
+        "negative": 19.69,
+        "neutral": 14.45,
+        "positive": 14.27
+      }
+    }
+  },
+  "preprocessing": {
+    "stop_words_used": 177,
+    "negations_kept": [
+      "n't",
+      "never",
+      "no",
+      "nor",
+      "not"
+    ],
+    "empty_after_cleaning_removed": 20,
+    "final_rows": 14407,
+    "final_class_counts": {
+      "negative": 9075,
+      "neutral": 3045,
+      "positive": 2287
+    },
+    "seconds": 6.7,
+    "clean_words_mean": 8.94,
+    "examples": [
+      {
+        "text": "@united  i have a weekend of dealing with your company that would say otherwise.",
+        "clean_text": "weekend dealing company would say otherwise",
+        "stemmed_text": "weekend deal compani would say otherwis",
+        "label": "negative"
+      },
+      {
+        "text": "@USAirways usually \"sorry\" doesn't involve moving people to middle seats and removing them from upgrade lists. Guess that's a club perk.",
+        "clean_text": "usually sorry not involve moving people middle seat removing upgrade list guess club perk",
+        "stemmed_text": "usual sorri not involv move peopl middl seat remov upgrad list guess club perk",
+        "label": "negative"
+      },
+      {
+        "text": "@SouthwestAir app error - says click here, can't click not hyperlinked http://t.co/IH5w9nfKz2",
+        "clean_text": "app error say click not click not hyperlinked",
+        "stemmed_text": "app error say click not click not hyperlink",
+        "label": "negative"
+      },
+      {
+        "text": "@SouthwestAir following!! My bad.",
+        "clean_text": "following bad",
+        "stemmed_text": "follow bad",
+        "label": "neutral"
+      },
+      {
+        "text": "@united Bought a round trip to Chicago two days ago...today the same flight is half that! Is there any way for me to get that discount??",
+        "clean_text": "bought round trip chicago two day ago today flight half way get discount",
+        "stemmed_text": "bought round trip chicago two day ago today flight half way get discount",
+        "label": "neutral"
+      },
+      {
+        "text": "@JetBlue you guys operate a world class company and for that I thank you",
+        "clean_text": "guy operate world class company thank",
+        "stemmed_text": "guy oper world class compani thank",
+        "label": "positive"
+      },
+      {
+        "text": "@SouthwestAir This is unbelievable... Thank you so much! #DestinationDragons",
+        "clean_text": "unbelievable thank much destinationdragons",
+        "stemmed_text": "unbeliev thank much destinationdragon",
+        "label": "positive"
+      },
+      {
+        "text": "@SouthwestAir Thank you for your help Adam and to the awesome gate agents at B12 in LAS for getting us home!",
+        "clean_text": "thank help adam awesome gate agent la getting u home",
+        "stemmed_text": "thank help adam awesom gate agent la get us home",
+        "label": "positive"
+      }
+    ],
+    "single_example": {
+      "text": "@VirginAmerica plus you've added commercials to the experience... tacky.",
+      "clean_text": "plus added commercial experience tacky",
+      "stemmed_text": "plu ad commerci experi tacki"
+    }
+  },
+  "top_words": {
+    "negative": [
+      [
+        "flight",
+        3335
+      ],
+      [
+        "not",
+        3169
+      ],
+      [
+        "no",
+        1305
+      ],
+      [
+        "hour",
+        1105
+      ],
+      [
+        "get",
+        1012
+      ],
+      [
+        "cancelled",
+        907
+      ],
+      [
+        "customer",
+        775
+      ],
+      [
+        "service",
+        766
+      ],
+      [
+        "time",
+        744
+      ],
+      [
+        "bag",
+        659
+      ],
+      [
+        "help",
+        615
+      ],
+      [
+        "hold",
+        610
+      ]
+    ],
+    "neutral": [
+      [
+        "flight",
+        775
+      ],
+      [
+        "not",
+        358
+      ],
+      [
+        "get",
+        238
+      ],
+      [
+        "please",
+        180
+      ],
+      [
+        "need",
+        178
+      ],
+      [
+        "help",
+        169
+      ],
+      [
+        "thanks",
+        152
+      ],
+      [
+        "dm",
+        132
+      ],
+      [
+        "would",
+        128
+      ],
+      [
+        "no",
+        117
+      ],
+      [
+        "ticket",
+        110
+      ],
+      [
+        "time",
+        108
+      ]
+    ],
+    "positive": [
+      [
+        "thanks",
+        579
+      ],
+      [
+        "flight",
+        440
+      ],
+      [
+        "thank",
+        431
+      ],
+      [
+        "great",
+        234
+      ],
+      [
+        "not",
+        196
+      ],
+      [
+        "service",
+        162
+      ],
+      [
+        "love",
+        135
+      ],
+      [
+        "customer",
+        123
+      ],
+      [
+        "guy",
+        121
+      ],
+      [
+        "get",
+        119
+      ],
+      [
+        "time",
+        109
+      ],
+      [
+        "good",
+        108
+      ]
+    ]
+  },
+  "split": {
+    "train": 11525,
+    "test": 2882,
+    "train_class_counts": {
+      "negative": 7260,
+      "neutral": 2436,
+      "positive": 1829
+    },
+    "test_class_counts": {
+      "negative": 1815,
+      "neutral": 609,
+      "positive": 458
+    }
+  },
+  "features": {
+    "BoW": {
+      "vocab_size": 13579,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "TF-IDF": {
+      "vocab_size": 13579,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2
+    },
+    "unigram_vocab_min_df1": 8997
+  },
+  "baseline_models": [
+    {
+      "model": "Logistic Regression",
+      "features": "BoW",
+      "accuracy": 0.7876,
+      "precision_macro": 0.7397,
+      "recall_macro": 0.7073,
+      "f1_macro": 0.7217,
+      "precision_weighted": 0.7827,
+      "recall_weighted": 0.7876,
+      "f1_weighted": 0.784,
+      "train_seconds": 0.317
+    },
+    {
+      "model": "Linear SVM",
+      "features": "TF-IDF",
+      "accuracy": 0.7807,
+      "precision_macro": 0.736,
+      "recall_macro": 0.6827,
+      "f1_macro": 0.7047,
+      "precision_weighted": 0.7715,
+      "recall_weighted": 0.7807,
+      "f1_weighted": 0.7726,
+      "train_seconds": 0.104
+    },
+    {
+      "model": "Linear SVM",
+      "features": "BoW",
+      "accuracy": 0.77,
+      "precision_macro": 0.7092,
+      "recall_macro": 0.6977,
+      "f1_macro": 0.703,
+      "precision_weighted": 0.7691,
+      "recall_weighted": 0.77,
+      "f1_weighted": 0.7693,
+      "train_seconds": 0.42
+    },
+    {
+      "model": "Logistic Regression",
+      "features": "TF-IDF",
+      "accuracy": 0.7876,
+      "precision_macro": 0.7681,
+      "recall_macro": 0.6653,
+      "f1_macro": 0.7011,
+      "precision_weighted": 0.7797,
+      "recall_weighted": 0.7876,
+      "f1_weighted": 0.7723,
+      "train_seconds": 0.334
+    },
+    {
+      "model": "Naive Bayes",
+      "features": "BoW",
+      "accuracy": 0.7689,
+      "precision_macro": 0.7376,
+      "recall_macro": 0.6488,
+      "f1_macro": 0.6792,
+      "precision_weighted": 0.7568,
+      "recall_weighted": 0.7689,
+      "f1_weighted": 0.7522,
+      "train_seconds": 0.022
+    },
+    {
+      "model": "Naive Bayes",
+      "features": "TF-IDF",
+      "accuracy": 0.7124,
+      "precision_macro": 0.791,
+      "recall_macro": 0.495,
+      "f1_macro": 0.5258,
+      "precision_weighted": 0.7446,
+      "recall_weighted": 0.7124,
+      "f1_weighted": 0.6514,
+      "train_seconds": 0.015
+    }
+  ],
+  "tuned_models": [
+    {
+      "accuracy": 0.7731,
+      "precision_macro": 0.7184,
+      "recall_macro": 0.6941,
+      "f1_macro": 0.7043,
+      "precision_weighted": 0.7642,
+      "recall_weighted": 0.7731,
+      "f1_weighted": 0.7671,
+      "model": "Naive Bayes (tuned)",
+      "features": "BoW",
+      "cv_f1_macro": 0.699,
+      "best_params": {
+        "clf__alpha": 0.5,
+        "vec": "BoW (CountVectorizer)",
+        "vec__min_df": 3,
+        "vec__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "n_candidates": 48,
+      "search_seconds": 19.0
+    },
+    {
+      "accuracy": 0.7831,
+      "precision_macro": 0.7197,
+      "recall_macro": 0.7314,
+      "f1_macro": 0.7251,
+      "precision_weighted": 0.7846,
+      "recall_weighted": 0.7831,
+      "f1_weighted": 0.7836,
+      "model": "Logistic Regression (tuned)",
+      "features": "TF-IDF",
+      "cv_f1_macro": 0.7239,
+      "best_params": {
+        "clf__C": 1,
+        "clf__class_weight": "balanced",
+        "vec__min_df": 1,
+        "vec__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "n_candidates": 60,
+      "search_seconds": 80.2
+    },
+    {
+      "accuracy": 0.7984,
+      "precision_macro": 0.7453,
+      "recall_macro": 0.7284,
+      "f1_macro": 0.7363,
+      "precision_weighted": 0.794,
+      "recall_weighted": 0.7984,
+      "f1_weighted": 0.7957,
+      "model": "Linear SVM (tuned)",
+      "features": "TF-IDF",
+      "cv_f1_macro": 0.7295,
+      "best_params": {
+        "clf__C": 0.1,
+        "clf__class_weight": "balanced",
+        "vec__min_df": 3,
+        "vec__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "n_candidates": 60,
+      "search_seconds": 29.8
+    }
+  ],
+  "best_model": {
+    "name": "Linear SVM (tuned)",
+    "selected_by": "highest 5-fold CV macro-F1 on training set",
+    "cv_f1_macro": 0.7295,
+    "best_params": {
+      "clf__C": 0.1,
+      "clf__class_weight": "balanced",
+      "vec__min_df": 3,
+      "vec__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "test_metrics": {
+      "accuracy": 0.7984,
+      "precision_macro": 0.7453,
+      "recall_macro": 0.7284,
+      "f1_macro": 0.7363,
+      "precision_weighted": 0.794,
+      "recall_weighted": 0.7984,
+      "f1_weighted": 0.7957
+    },
+    "classification_report": {
+      "negative": {
+        "precision": 0.8608,
+        "recall": 0.8926,
+        "f1-score": 0.8764,
+        "support": 1815.0
+      },
+      "neutral": {
+        "precision": 0.6365,
+        "recall": 0.5895,
+        "f1-score": 0.6121,
+        "support": 609.0
+      },
+      "positive": {
+        "precision": 0.7385,
+        "recall": 0.7031,
+        "f1-score": 0.7204,
+        "support": 458.0
+      },
+      "accuracy": 0.7984,
+      "macro avg": {
+        "precision": 0.7453,
+        "recall": 0.7284,
+        "f1-score": 0.7363,
+        "support": 2882.0
+      },
+      "weighted avg": {
+        "precision": 0.794,
+        "recall": 0.7984,
+        "f1-score": 0.7957,
+        "support": 2882.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "matrix": [
+        [
+          1620,
+          140,
+          55
+        ],
+        [
+          191,
+          359,
+          59
+        ],
+        [
+          71,
+          65,
+          322
+        ]
+      ]
+    }
+  },
+  "lstm": {
+    "architecture": "Embedding(10000,100) -> Bidirectional(LSTM 64) -> Dropout(0.5) -> Dense(3, softmax)",
+    "trainable_params": 1084867,
+    "seq_len": 30,
+    "vocab_size": 8565,
+    "batch_size": 64,
+    "max_epochs": 15,
+    "train_samples": 10372,
+    "val_samples": 1153,
+    "epochs_run": 3,
+    "best_epoch": 1,
+    "train_seconds": 17.3,
+    "test_metrics": {
+      "accuracy": 0.7713,
+      "precision_macro": 0.7129,
+      "recall_macro": 0.6588,
+      "f1_macro": 0.6801,
+      "precision_weighted": 0.7577,
+      "recall_weighted": 0.7713,
+      "f1_weighted": 0.76
+    },
+    "history": {
+      "accuracy": [
+        0.7074,
+        0.8439,
+        0.8943
+      ],
+      "loss": [
+        0.6967,
+        0.4187,
+        0.2924
+      ],
+      "val_accuracy": [
+        0.7962,
+        0.7936,
+        0.7892
+      ],
+      "val_loss": [
+        0.5317,
+        0.5628,
+        0.674
+      ]
+    }
+  },
+  "transformer": {
+    "status": "not run",
+    "reason": "OSError: Can't load the configuration of 'cardiffnlp/twitter-roberta-base-sentiment-latest'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with "
+  },
+  "sample_predictions": [
+    {
+      "sentence": "The flight was smooth and the crew were really friendly, thank you!",
+      "preprocessed": "flight smooth crew really friendly thank",
+      "best_model": "positive",
+      "bilstm": "positive"
+    },
+    {
+      "sentence": "My bag is lost and nobody at the counter will help me.",
+      "preprocessed": "bag lost nobody counter help",
+      "best_model": "negative",
+      "bilstm": "negative"
+    },
+    {
+      "sentence": "What time does the first flight to Boston leave tomorrow?",
+      "preprocessed": "time first flight boston leave tomorrow",
+      "best_model": "neutral",
+      "bilstm": "negative"
+    },
+    {
+      "sentence": "Not happy at all, the flight was delayed for five hours.",
+      "preprocessed": "not happy flight delayed five hour",
+      "best_model": "negative",
+      "bilstm": "negative"
+    },
+    {
+      "sentence": "Great service, I will definitely fly with you again.",
+      "preprocessed": "great service definitely fly",
+      "best_model": "positive",
+      "bilstm": "positive"
+    },
+    {
+      "sentence": "I changed my seat online yesterday.",
+      "preprocessed": "changed seat online yesterday",
+      "best_model": "negative",
+      "bilstm": "negative"
+    },
+    {
+      "sentence": "The food was not bad and the staff were polite.",
+      "preprocessed": "food not bad staff polite",
+      "best_model": "negative",
+      "bilstm": "negative"
+    },
+    {
+      "sentence": "Worst customer service ever, still waiting on hold.",
+      "preprocessed": "worst customer service ever still waiting hold",
+      "best_model": "negative",
+      "bilstm": "negative"
+    }
+  ]
+}
